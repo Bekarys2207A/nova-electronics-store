@@ -1,5 +1,3 @@
-import { lazy, Suspense } from "react";
-import Loader from "../components/common/Loader.jsx";
 import {
   Navigate,
   Route,
@@ -24,19 +22,6 @@ import ProfileLayout, {
 } from "../pages/Profile/index.jsx";
 import NotFoundPage from "../pages/NotFound/index.jsx";
 import FavoritesPage from "../pages/Favorites/index.jsx";
-
-// В сборке магазина Vite исключает эти страницы вместе с их зависимостями.
-const labRoutes =
-  import.meta.env.MODE === "labs"
-    ? [
-        ["labs", lazy(() => import("../pages/LabsPage.jsx"))],
-        ["users", lazy(() => import("../pages/UsersPage.jsx"))],
-        ["users/:id", lazy(() => import("../pages/UserDetailsPage.jsx"))],
-        ["tasks", lazy(() => import("../features/tasks/App.jsx"))],
-        ["patterns", lazy(() => import("../pages/PatternsPage.jsx"))],
-        ["form-builder", lazy(() => import("../pages/FormBuilderPage.jsx"))],
-      ]
-    : null;
 
 function LegacyProductsRedirect({ detail = false }) {
   const { id } = useParams();
@@ -79,17 +64,6 @@ export default function AppRoutes() {
           <Route path="orders" element={<OrdersPage />} />
           <Route path="settings" element={<ProfileSettings />} />
         </Route>
-        {labRoutes?.map(([path, Page]) => (
-          <Route
-            key={path}
-            path={path}
-            element={
-              <Suspense fallback={<Loader message="Открываем страницу…" />}>
-                <Page />
-              </Suspense>
-            }
-          />
-        ))}
         <Route path="404" element={<NotFoundPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

@@ -1,17 +1,11 @@
+import { useId } from "react";
 import { ChevronDown, SlidersHorizontal } from "lucide-react";
+import { PRODUCT_CATEGORIES } from "../../data/categories.js";
 import CategoryFilter from "./CategoryFilter.jsx";
 import SearchField from "../forms/SearchField.jsx";
 import Select from "../common/Select.jsx";
 
-export const categories = [
-  "Все товары",
-  "Ноутбуки",
-  "Наушники",
-  "Клавиатуры",
-  "Мыши",
-  "Мониторы",
-  "Аксессуары",
-];
+export const categories = ["Все товары", ...PRODUCT_CATEGORIES];
 const sortOptions = [
   ["recommended", "Рекомендуем"],
   ["popular", "По популярности"],
@@ -40,6 +34,13 @@ export default function ProductFilters({
   onSort,
   searchRef,
 }) {
+  const id = useId();
+  const invalidRange =
+    minPrice !== "" && maxPrice !== "" && Number(minPrice) > Number(maxPrice);
+  const prices = [
+    { key: "min", label: "Цена от", placeholder: "от, ₸", value: minPrice },
+    { key: "max", label: "Цена до", placeholder: "до, ₸", value: maxPrice },
+  ];
   return (
     <>
       <CategoryFilter
@@ -58,10 +59,16 @@ export default function ProductFilters({
         <span className="results-count" aria-live="polite">
           {loading ? "Загрузка…" : pending ? "Ищем…" : `Найдено: ${total}`}
         </span>
-        <label className="sort-control">
+        <div className="sort-control">
           <SlidersHorizontal size={16} aria-hidden="true" />
-          <span className="sr-only">Сортировка товаров</span>
-          <Select value={sort} onChange={(event) => onSort(event.target.value)}>
+          <label className="sr-only" htmlFor={`${id}-sort`}>
+            Сортировка товаров
+          </label>
+          <Select
+            id={`${id}-sort`}
+            value={sort}
+            onChange={(event) => onSort(event.target.value)}
+          >
             {sortOptions.map(([value, label]) => (
               <option key={value} value={value}>
                 {label}
@@ -69,12 +76,15 @@ export default function ProductFilters({
             ))}
           </Select>
           <ChevronDown size={14} aria-hidden="true" />
-        </label>
+        </div>
       </div>
       <div className="catalog-facets">
-        <label>
-          <span className="sr-only">Бренд</span>
+        <div>
+          <label className="sr-only" htmlFor={`${id}-brand`}>
+            Бренд
+          </label>
           <Select
+            id={`${id}-brand`}
             value={brand}
             onChange={(e) => onFilter({ brand: e.target.value })}
           >
@@ -86,21 +96,29 @@ export default function ProductFilters({
               <option key={name}>{name}</option>
             ))}
           </Select>
-        </label>
+        </div>
         <div className="price-range" role="group" aria-label="Цена в тенге">
           <span>Цена, ₸</span>
-          {["min", "max"].map((key, i) => (
-            <input
-              key={key}
-              inputMode="numeric"
-              maxLength={9}
-              aria-label={i ? "Цена до" : "Цена от"}
-              placeholder={i ? "до, ₸" : "от, ₸"}
-              value={i ? maxPrice : minPrice}
-              onChange={(e) =>
-                onFilter({ [key]: e.target.value.replace(/\D/g, "") })
-              }
-            />
+          {prices.map(({ key, label, placeholder, value }) => (
+            <div key={key}>
+              <label className="sr-only" htmlFor={`${id}-${key}`}>
+                {label}
+              </label>
+              <input
+                id={`${id}-${key}`}
+                inputMode="numeric"
+                maxLength={9}
+                aria-invalid={invalidRange}
+                aria-describedby={
+                  invalidRange ? `${id}-price-error` : undefined
+                }
+                placeholder={placeholder}
+                value={value}
+                onChange={(e) =>
+                  onFilter({ [key]: e.target.value.replace(/\D/g, "") })
+                }
+              />
+            </div>
           ))}
         </div>
         {onReset && (
@@ -109,8 +127,8 @@ export default function ProductFilters({
           </button>
         )}
       </div>
-      {minPrice && maxPrice && +minPrice > +maxPrice && (
-        <p className="price-warning" role="alert">
+      {invalidRange && (
+        <p className="price-warning" id={`${id}-price-error`} role="alert">
           Минимальная цена выше максимальной. Измени границы диапазона.
         </p>
       )}

@@ -5,17 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "exam": "node scripts/exam.mjs",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "labs": "vite --mode labs",
-    "build:labs": "vite build --mode labs",
-    "preview:labs": "vite preview --mode labs",
     "test": "npm run test:unit && npm run test:react",
     "predev": "node scripts/sync-catalog.mjs",
     "prebuild": "node scripts/sync-catalog.mjs",
-    "prelabs": "node scripts/sync-catalog.mjs",
-    "prebuild:labs": "node scripts/sync-catalog.mjs",
     "test:unit": "node --test tests/*.test.mjs",
     "test:react": "vitest run",
     "test:watch": "vitest"

@@ -64,9 +64,40 @@
   transform: scaleX(1);
 }
 .storefront .footer-main p,
-.storefront .footer-links,
-.storefront .social-links {
+.footer-menu {
   font-size: 13px;
+}
+.footer-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(460px, 54%);
+  gap: 20px;
+}
+.footer-menu > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.footer-menu strong {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.footer-menu a {
+  padding-block: 6px;
+  color: var(--muted);
+  font-weight: 550;
+}
+.footer-menu a:hover,
+.footer-menu a:focus-visible {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.storefront footer a:focus-visible,
+.catalog-page .sort-control select:focus-visible,
+.catalog-facets :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }
 .storefront .footer-bottom {
   font-size: 12px;
@@ -476,14 +507,30 @@
 .price-range {
   gap: 8px;
 }
+.price-range > div {
+  min-width: 0;
+}
 .price-range input {
   width: 112px;
+}
+.price-range input::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 .price-range span {
   margin: 0 4px 0 10px;
 }
+.catalog-page {
+  --range-error: #ad2838;
+}
+.theme-dark .catalog-page {
+  --range-error: #ffadaf;
+}
+.price-range input[aria-invalid="true"] {
+  border-color: var(--range-error);
+}
 .price-warning {
-  color: #c74642;
+  color: var(--range-error);
   font-size: 14px;
   margin-bottom: 16px;
 }
@@ -556,6 +603,14 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 @media (max-width: 767px) {
+  .footer-menu {
+    width: 100%;
+    gap: 12px;
+    font-size: 12px;
+  }
+  .footer-menu a {
+    padding-block: 9px;
+  }
   .storefront .product-detail.product-page {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
@@ -584,6 +639,9 @@
   }
   .price-range {
     gap: 5px;
+  }
+  .price-range > div {
+    flex: 1;
   }
   .price-range span {
     display: none;

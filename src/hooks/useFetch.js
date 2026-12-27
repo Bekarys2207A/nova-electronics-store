@@ -66,7 +66,7 @@ export default function useFetch(url) {
     };
   }, [url, attempt]);
 
-  // При изменении URL старый пользователь не мелькает до запуска эффекта.
+  // При смене адреса до запуска эффекта скрываем данные предыдущего запроса.
   const current = responseUrl === url;
   return {
     data: current ? data : null,

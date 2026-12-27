@@ -3,12 +3,12 @@ import { ArrowRight, Check, CircleCheck, RotateCcw } from "lucide-react";
 import Button from "../common/Button.jsx";
 import Input from "../common/Input.jsx";
 import Select from "../common/Select.jsx";
+import { PRODUCT_CATEGORIES } from "../../data/categories.js";
 import {
   createInitialRegistration,
   createRegistrationSummary,
   REGISTRATION_COUNTRIES,
   REGISTRATION_GENDERS,
-  REGISTRATION_SKILLS,
   validateRegistration,
 } from "../../lib/registration.js";
 
@@ -34,8 +34,8 @@ export default function RegisterForm({
     const nextValue =
       type === "checkbox"
         ? checked
-          ? [...new Set([...form.skills, value])]
-          : form.skills.filter((skill) => skill !== value)
+          ? [...new Set([...form.interests, value])]
+          : form.interests.filter((category) => category !== value)
         : value;
     const nextForm = { ...form, [name]: nextValue };
     setForm(nextForm);
@@ -97,7 +97,7 @@ export default function RegisterForm({
         REGISTRATION_GENDERS.find(({ value }) => value === submitted.gender)
           ?.label,
       ],
-      ["Навыки", submitted.skills.join(", ")],
+      ["Интересы", submitted.interests.join(", ")],
       ["О себе", submitted.about || "Не указано"],
     ];
 
@@ -203,7 +203,7 @@ export default function RegisterForm({
         <span aria-hidden="true">02</span>
         <div>
           <h2>Немного о вас</h2>
-          <p>Ваши интересы и навыки — в одной анкете.</p>
+          <p>Укажите данные профиля и выберите категории техники.</p>
         </div>
       </div>
 
@@ -273,31 +273,35 @@ export default function RegisterForm({
         </fieldset>
 
         <fieldset className="register-choices register-field--wide">
-          <legend>Навыки *</legend>
-          <p className="register-hint" id="register-skills-hint">
-            Выберите хотя бы один. Можно отметить несколько.
+          <legend>Какая техника вам интересна? *</legend>
+          <p className="register-hint" id="register-interests-hint">
+            Отметьте одну или несколько категорий.
           </p>
-          <div className="register-options register-options--skills">
-            {REGISTRATION_SKILLS.map((skill) => (
-              <label
-                className={`register-option ${form.skills.includes(skill) ? "is-selected" : ""}`}
-                key={skill}
-                htmlFor={`register-skill-${skill.toLowerCase()}`}
-              >
-                <Input
-                  id={`register-skill-${skill.toLowerCase()}`}
-                  name="skills"
-                  type="checkbox"
-                  value={skill}
-                  checked={form.skills.includes(skill)}
-                  onChangeEvent={handleChange}
-                  {...accessibility("skills", "register-skills-hint")}
-                />
-                <span>{skill}</span>
-              </label>
-            ))}
+          <div className="register-options register-options--interests">
+            {PRODUCT_CATEGORIES.map((category) => {
+              const id = `register-interest-${category.toLowerCase()}`;
+              const checked = form.interests.includes(category);
+              return (
+                <label
+                  className={`register-option ${checked ? "is-selected" : ""}`}
+                  key={category}
+                  htmlFor={id}
+                >
+                  <Input
+                    id={id}
+                    name="interests"
+                    type="checkbox"
+                    value={category}
+                    checked={checked}
+                    onChangeEvent={handleChange}
+                    {...accessibility("interests", "register-interests-hint")}
+                  />
+                  <span>{category}</span>
+                </label>
+              );
+            })}
           </div>
-          <FieldError name="skills" errors={errors} />
+          <FieldError name="interests" errors={errors} />
         </fieldset>
 
         <div className="register-field register-field--wide">

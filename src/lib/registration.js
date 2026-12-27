@@ -1,3 +1,4 @@
+import { PRODUCT_CATEGORIES } from "../data/categories.js";
 import { isEmail } from "../utils/helpers.js";
 
 export const REGISTRATION_COUNTRIES = [
@@ -14,9 +15,7 @@ export const REGISTRATION_GENDERS = [
   { value: "private", label: "Не хочу указывать" },
 ];
 
-export const REGISTRATION_SKILLS = ["HTML", "CSS", "JavaScript", "React"];
-
-// Функция создаёт новый массив skills при каждом сбросе формы.
+// При каждом сбросе у формы свой пустой список интересов.
 export function createInitialRegistration() {
   return {
     name: "",
@@ -25,7 +24,7 @@ export function createInitialRegistration() {
     age: "",
     country: "",
     gender: "",
-    skills: [],
+    interests: [],
     about: "",
   };
 }
@@ -62,10 +61,11 @@ export function validateRegistration(values) {
     errors.gender = "Выберите один из вариантов.";
   }
   if (
-    !values.skills.length ||
-    values.skills.some((skill) => !REGISTRATION_SKILLS.includes(skill))
+    !Array.isArray(values.interests) ||
+    !values.interests.length ||
+    values.interests.some((category) => !PRODUCT_CATEGORIES.includes(category))
   ) {
-    errors.skills = "Выберите хотя бы один навык.";
+    errors.interests = "Выберите хотя бы одну категорию.";
   }
 
   return errors;
@@ -79,7 +79,7 @@ export function createRegistrationSummary(values) {
     age: Number(values.age),
     country: values.country,
     gender: values.gender,
-    skills: [...values.skills],
+    interests: [...values.interests],
     about: values.about.trim(),
   };
 }

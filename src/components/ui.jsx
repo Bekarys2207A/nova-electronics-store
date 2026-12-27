@@ -62,11 +62,11 @@ export function RatingStars({ score, reviewsCount }) {
       aria-label={`Рейтинг ${score} из 5, отзывов: ${reviewsCount}`}
     >
       <span className="rating-stars" aria-hidden="true">
-        {Array.from({ length: 5 }, (_, i) => (
+        {[1, 2, 3, 4, 5].map((level) => (
           <Star
-            key={i}
+            key={level}
             size={10}
-            fill={i < Math.round(score) ? "currentColor" : "none"}
+            fill={level <= Math.round(score) ? "currentColor" : "none"}
             strokeWidth={1.2}
           />
         ))}

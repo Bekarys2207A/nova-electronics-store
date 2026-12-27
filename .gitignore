@@ -5,3 +5,15 @@ dist-labs/
 .qa/
 *.zip
 .DS_Store
+.openai/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+coverage/
+.idea/
+.vscode/
+Thumbs.db
+*.pem
+*.key

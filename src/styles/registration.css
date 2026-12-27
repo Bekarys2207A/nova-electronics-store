@@ -296,9 +296,14 @@
   cursor: pointer;
   flex-shrink: 0;
 }
-.register-options--skills .register-option {
-  flex: 1;
-  justify-content: center;
+.register-options--interests {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.register-options--interests .register-option {
+  padding-inline: 8px;
+  font-size: 11px;
+  overflow-wrap: anywhere;
 }
 .register-error-summary {
   color: #bd3636;
@@ -473,8 +478,7 @@
   .register-grid {
     grid-template-columns: 1fr;
   }
-  .register-options--skills {
-    display: grid;
+  .register-options--interests {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .register-actions {

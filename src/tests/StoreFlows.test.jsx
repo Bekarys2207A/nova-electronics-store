@@ -226,6 +226,36 @@ describe("NOVA · итоговый магазин", () => {
     expect(localStorage.getItem("nova.session")).toBe("null");
   });
 
+  it("предлагает категории каталога в анкете, проверяет выбор и сбрасывает его", async () => {
+    const { user } = open("/register");
+    const group = within(
+      screen.getByRole("group", { name: /Какая техника вам интересна/ }),
+    );
+    const categories = new Set(products.map((product) => product.category));
+    expect(group.getAllByRole("checkbox")).toHaveLength(categories.size);
+    for (const name of categories) {
+      expect(group.getByLabelText(name)).not.toBeChecked();
+    }
+    const headphones = group.getByRole("checkbox", { name: "Наушники" });
+    const laptops = group.getByRole("checkbox", { name: "Ноутбуки" });
+    await user.click(button("Зарегистрироваться"));
+    expect(headphones).toHaveAccessibleDescription(
+      /Выберите хотя бы одну категорию/,
+    );
+    expect(headphones).toHaveAttribute("aria-invalid", "true");
+    await user.click(headphones);
+    expect(
+      group.queryByText("Выберите хотя бы одну категорию."),
+    ).not.toBeInTheDocument();
+    expect(headphones).toHaveAttribute("aria-invalid", "false");
+    await user.click(laptops);
+    await user.click(headphones);
+    expect(laptops).toBeChecked();
+    expect(headphones).not.toBeChecked();
+    await user.click(button("Сбросить"));
+    expect(laptops).not.toBeChecked();
+  });
+
   it("валидирует регистрацию, позволяет сбросить и продолжает в профиль без хранения пароля", async () => {
     const { user } = open("/register");
     await user.click(button("Зарегистрироваться"));
@@ -245,11 +275,13 @@ describe("NOVA · итоговый магазин", () => {
     await user.type(screen.getByRole("spinbutton", { name: /Возраст/ }), "22");
     await user.selectOptions(screen.getByLabelText(/^Страна/), "kz");
     await user.click(screen.getByRole("radio", { name: "Не хочу указывать" }));
-    await user.click(screen.getByRole("checkbox", { name: "React" }));
+    await user.click(screen.getByRole("checkbox", { name: "Ноутбуки" }));
+    await user.click(screen.getByRole("checkbox", { name: "Наушники" }));
     await user.click(button("Зарегистрироваться"));
     expect(
       screen.getByRole("heading", { name: "Данные пользователя" }),
     ).toBeVisible();
+    expect(screen.getByText("Ноутбуки, Наушники")).toBeVisible();
     expect(screen.queryByText("test-pass")).not.toBeInTheDocument();
     await user.click(button("Перейти в профиль"));
     expect(
@@ -324,12 +356,9 @@ describe("NOVA · итоговый магазин", () => {
     expect(sessionStorage.getItem("nova.orders.v2")).toBe("[]");
   });
 
-  it("оставляет в подвале магазина переход к заказам без ссылок на упражнения", async () => {
+  it("ведёт в заказы из подвала магазина", async () => {
     const { user } = open("/about");
     const footer = within(screen.getByRole("contentinfo"));
-    expect(
-      footer.queryByRole("link", { name: "История проекта" }),
-    ).not.toBeInTheDocument();
     await user.click(footer.getByRole("link", { name: "Мои заказы" }));
     expect(
       await screen.findByRole("heading", { name: "Вход в профиль" }),

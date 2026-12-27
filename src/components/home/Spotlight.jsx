@@ -26,6 +26,12 @@ const featured = [
 ];
 
 // Кривые с разным изгибом собираются в одну звуковую волну.
+const wavePaths = Array.from(
+  { length: 36 },
+  (_, i) =>
+    `M 220 ${385 - i * 1.8} C 510 ${480 - i * 5} 633 ${27 + 10 * i} 845 ${234 + i * 2} S 1115 ${89 - i * 3} 1270 ${74 + i * 6}`,
+);
+
 function SoundWave() {
   return (
     <svg
@@ -43,11 +49,8 @@ function SoundWave() {
         </linearGradient>
       </defs>
       <g fill="none" stroke="url(#line-color)" strokeWidth=".85">
-        {Array.from({ length: 36 }, (_, i) => (
-          <path
-            key={i}
-            d={`M 220 ${385 - i * 1.8} C 510 ${480 - i * 5} 633 ${27 + 10 * i} 845 ${234 + i * 2} S 1115 ${89 - i * 3} 1270 ${74 + i * 6}`}
-          />
+        {wavePaths.map((path) => (
+          <path key={path} d={path} />
         ))}
       </g>
     </svg>

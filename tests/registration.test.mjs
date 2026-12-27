@@ -14,7 +14,7 @@ function validRegistration(overrides = {}) {
     age: "18",
     country: "kz",
     gender: "female",
-    skills: ["HTML", "React"],
+    interests: ["Ноутбуки", "Наушники"],
     about: "",
     ...overrides,
   };
@@ -23,7 +23,7 @@ function validRegistration(overrides = {}) {
 test("registration identifies every required field while about remains optional", () => {
   assert.deepEqual(
     Object.keys(validateRegistration(createInitialRegistration())),
-    ["name", "email", "password", "age", "country", "gender", "skills"],
+    ["name", "email", "password", "age", "country", "gender", "interests"],
   );
   assert.deepEqual(validateRegistration(validRegistration()), {});
   assert.ok(validateRegistration(validRegistration({ name: "   " })).name);
@@ -60,12 +60,14 @@ test("registration validates select, radio and checkbox values", () => {
   assert.ok(
     validateRegistration(validRegistration({ gender: "unknown" })).gender,
   );
-  assert.ok(validateRegistration(validRegistration({ skills: [] })).skills);
-  assert.ok(
-    validateRegistration(validRegistration({ skills: ["unknown"] })).skills,
-  );
+  for (const interests of [[], ["Ноутбуки", "unknown"], null, "Наушники"]) {
+    assert.equal(
+      validateRegistration(validRegistration({ interests })).interests,
+      "Выберите хотя бы одну категорию.",
+    );
+  }
   assert.deepEqual(
-    validateRegistration(validRegistration({ skills: ["React"] })),
+    validateRegistration(validRegistration({ interests: ["Наушники"] })),
     {},
   );
 });
@@ -79,16 +81,16 @@ test("successful summary excludes the raw password and copies public values", ()
   assert.equal(summary.about, "Люблю музыку.");
   assert.equal(Object.hasOwn(summary, "password"), false);
   assert.equal(JSON.stringify(summary).includes(original.password), false);
-  summary.skills.push("CSS");
-  assert.deepEqual(original.skills, ["HTML", "React"]);
+  summary.interests.push("Мыши");
+  assert.deepEqual(original.interests, ["Ноутбуки", "Наушники"]);
 });
 
-test("fresh form values clear all eight inputs without reusing checked skills", () => {
+test("fresh form values clear all eight inputs without reusing checked interests", () => {
   const previous = createInitialRegistration();
-  previous.skills.push("React");
+  previous.interests.push("Наушники");
   previous.name = "Айдана";
   const reset = createInitialRegistration();
-  assert.deepEqual(reset.skills, []);
+  assert.deepEqual(reset.interests, []);
   assert.equal(reset.name, "");
   assert.ok(
     Object.values(reset).every((value) =>
