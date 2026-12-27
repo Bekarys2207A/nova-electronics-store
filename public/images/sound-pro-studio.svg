@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 550" width="915" height="825">
+  <title>NOVA Sound Pro — графит</title>
+  <defs>
+    <linearGradient id="band" x1="0" y1=".6" x2="1" y2=".2">
+      <stop stop-color="#10131d"/><stop offset=".18" stop-color="#333e53"/>
+      <stop offset=".34" stop-color="#121721"/><stop offset=".57" stop-color="#171c29"/>
+      <stop offset=".78" stop-color="#343d51"/><stop offset=".9" stop-color="#697388"/><stop offset="1" stop-color="#191f32"/>
+    </linearGradient>
+    <linearGradient id="inside" x1="0" y1=".7" x2=".99" y2=".3">
+      <stop stop-color="#080c15"/><stop offset=".14" stop-color="#3c455d"/>
+      <stop offset=".24" stop-color="#121824"/><stop offset=".54" stop-color="#02040c"/>
+      <stop offset=".78" stop-color="#0e1525"/><stop offset="1" stop-color="#44506d"/>
+    </linearGradient>
+    <linearGradient id="pad" x1=".2" y1="0" x2=".65" y2="1">
+      <stop stop-color="#647089"/><stop offset=".055" stop-color="#333e52"/><stop offset=".25" stop-color="#171b26"/>
+      <stop offset=".6" stop-color="#070a10"/><stop offset=".85" stop-color="#161c2c"/><stop offset=".97" stop-color="#080c16"/><stop offset="1" stop-color="#2c436c"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".03" y1=".92" x2=".72" y2=".1">
+      <stop stop-color="#7d99e3"/><stop offset=".18" stop-color="#171d2f"/><stop offset=".38" stop-color="#404859"/>
+      <stop offset=".65" stop-color="#0c101c"/><stop offset=".86" stop-color="#505b70"/><stop offset=".958" stop-color="#b9c5e3"/><stop offset="1" stop-color="#272f42"/>
+    </linearGradient>
+    <linearGradient id="casing" x1=".4" y1="0" x2=".57" y2="1">
+      <stop stop-color="#a6b1cf"/><stop offset=".043" stop-color="#3e495d"/><stop offset=".19" stop-color="#252e41"/>
+      <stop offset=".53" stop-color="#121724"/><stop offset=".76" stop-color="#090b12"/><stop offset=".9" stop-color="#111623"/><stop offset=".99" stop-color="#2a3756"/><stop offset="1" stop-color="#101726"/>
+    </linearGradient>
+    <linearGradient id="cup" x1=".05" y1=".02" x2=".91" y2=".93">
+      <stop stop-color="#697994"/><stop offset=".21" stop-color="#333b50"/>
+      <stop offset=".52" stop-color="#1c2332"/><stop offset=".87" stop-color="#0b101b"/><stop offset=".99" stop-color="#1e2a48"/>
+    </linearGradient>
+    <linearGradient id="steel">
+      <stop stop-color="#030509"/><stop offset=".12" stop-color="#7e879e"/><stop offset=".23" stop-color="#eff3ff"/>
+      <stop offset=".34" stop-color="#828ca5"/><stop offset=".68" stop-color="#3b4763"/>
+      <stop offset=".88" stop-color="#20273a"/><stop offset="1" stop-color="#8698c3"/>
+    </linearGradient>
+    <radialGradient id="leather" cx=".7" cy=".47" r=".58">
+      <stop offset=".47" stop-color="#040711"/><stop offset=".66" stop-color="#191d2a"/>
+      <stop offset=".81" stop-color="#303848"/><stop offset=".93" stop-color="#191f2b"/><stop offset="1" stop-color="#070a10"/>
+    </radialGradient>
+    <radialGradient id="face" cx=".29" cy=".11" r=".87">
+      <stop stop-color="#3c4557"/><stop offset=".35" stop-color="#242a39"/>
+      <stop offset=".82" stop-color="#151a28"/><stop offset="1" stop-color="#101421"/>
+    </radialGradient>
+    <pattern id="fabric" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 1H1M1.5 2.5H2.5" stroke="#acb8ce" opacity=".22"/>
+    </pattern>
+    <path id="shell" d="M422 247C476 246 515 282 515 352V370C515 438 477 483 426 483C374 483 339 438 339 366C339 295 365 248 422 247Z"/>
+  </defs>
+  <g transform="rotate(-19 305 275)">
+    <!-- Padded headband, inner lining and telescoping sliders -->
+    <path fill="url(#inside)" d="M101 282C65 116 145 38 269 27C397 15 497 126 460 297L400 304C432 157 365 89 278 92C182 95 138 164 161 284Z"/>
+    <path fill="url(#pad)" d="M125 239C107 154 164 64 278 60C382 54 440 138 431 234L401 245C400 158 355 92 272 97C202 100 151 154 157 249Z"/>
+    <path d="M114 223C106 92 181 45 276 43C372 38 454 121 435 230" fill="none" stroke="#7889b1" stroke-width="1.6" opacity=".46"/>
+    <path d="M105 276C69 132 140 37 251 26C391 10 505 88 487 255L436 254C445 163 407 65 289 64C169 62 112 150 144 268Z" fill="url(#band)" stroke="url(#rim)" stroke-width="1.8"/>
+    <path d="M96 198C94 98 155 31 264 24C387 16 458 81 481 161" fill="none" stroke="#c2d6ed" stroke-width="1.4" opacity=".61"/>
+    <path d="M124 236C98 100 214 56 289 58C389 58 453 141 443 234" fill="none" stroke="#77849d" stroke-width="1" opacity=".56"/>
+    <path d="M102 260L146 253L159 325L118 338Z" fill="url(#steel)"/>
+    <path d="M102 245L147 237L151 262L106 271Z" fill="url(#casing)"/>
+    <g transform="rotate(-11 170 364)">
+      <!-- Far ear, stitched cushion and inset speaker mesh -->
+      <rect x="68" y="249" width="141" height="222" rx="70" fill="url(#cup)" stroke="url(#rim)" stroke-width="2"/>
+      <rect x="83" y="246" width="136" height="228" rx="67" fill="url(#casing)" stroke="#0b0e14" stroke-width="2"/>
+      <rect x="98" y="253" width="132" height="223" rx="62" fill="#060911" stroke="url(#rim)" stroke-width="1.5"/>
+      <rect x="108" y="249" width="141" height="235" rx="68" fill="url(#pad)" stroke="#141c2c" stroke-width="1.3"/>
+      <ellipse cx="185" cy="367" rx="76" ry="117" fill="url(#leather)"/>
+      <ellipse cx="184" cy="367" rx="75" ry="115" fill="url(#fabric)" opacity=".51"/>
+      <ellipse cx="198" cy="365" rx="38" ry="79" fill="#080b13" stroke="#464d61" stroke-width=".8"/>
+      <ellipse cx="202" cy="364" rx="31" ry="71" fill="url(#fabric)"/>
+      <ellipse cx="186" cy="367" rx="68" ry="108" fill="none" stroke="#748196" stroke-dasharray="1 3" opacity=".35"/>
+      <path d="M85 311C91 277 115 253 142 248M91 430Q109 470 151 475" fill="none" stroke="#96a8c6" opacity=".45" stroke-width="1.6"/>
+      <path d="M78 367v27" stroke="#03060c" stroke-linecap="round" stroke-width="5"/>
+    </g>
+    <g transform="rotate(9 410 365)">
+      <!-- Near ear, replaceable pad and anodised shell -->
+      <rect x="276" y="250" width="160" height="228" rx="78" fill="url(#pad)" stroke="#090e18"/>
+      <rect x="278" y="253" width="158" height="222" rx="75" fill="url(#fabric)" opacity=".4"/>
+      <rect x="295" y="251" width="142" height="224" rx="71" fill="none" stroke="#45516a" stroke-dasharray="1 3" opacity=".57"/>
+      <rect x="312" y="251" width="164" height="224" rx="78" fill="#070910" stroke="url(#rim)" stroke-width="1.4"/>
+      <rect x="319" y="246" width="169" height="234" rx="83" fill="url(#casing)" stroke="#090d14" stroke-width="1.8"/>
+      <path d="M420 197L459 196L455 284L417 286Z" fill="url(#steel)" stroke="#111a2e" stroke-width="2"/>
+      <path d="M431 246V209" stroke="#050711" stroke-width="1.3" opacity=".8"/>
+      <use href="#shell" fill="url(#casing)" stroke="url(#rim)" stroke-width="2"/>
+      <use href="#shell" transform="translate(35 35) scale(.92 .9)" fill="url(#cup)" stroke="#080d16" stroke-width="2.3"/>
+      <use href="#shell" transform="translate(52 48) scale(.88 .865)" fill="url(#face)" stroke="url(#rim)" stroke-width="1.5"/>
+      <use href="#shell" transform="translate(52 48) scale(.88 .865)" fill="url(#fabric)" opacity=".19"/>
+      <text x="430" y="373" font-family="Arial,sans-serif" font-size="18" font-weight="bold" letter-spacing="3.5" text-anchor="middle" fill="#d1d9eb">NOVA</text>
+      <circle cx="464" cy="358" r="1.7" fill="#6c94ff"/>
+      <path d="M404 286Q422 280 449 285" stroke="#0c101b" stroke-width="3.7" stroke-linecap="round" fill="none"/>
+      <path d="M398 450Q417 459 436 457" stroke="#465270" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <rect x="330" y="348" width="6" height="36" rx="3" fill="url(#steel)" stroke="#030711"/>
+      <circle cx="338" cy="409" r="3.1" fill="#5c82ff"/>
+      <circle cx="338" cy="409" r="1.55" fill="#deedff"/>
+    </g>
+    <path d="M435 226L489 228L486 247Q485 253 479 253L440 252Q434 252 434 247Z" fill="url(#casing)" stroke="#0b0e16"/>
+    <path d="M434 224L489 226M437 245L486 247" stroke="#d0def7" stroke-width="1.2" opacity=".38"/>
+  </g>
+</svg>

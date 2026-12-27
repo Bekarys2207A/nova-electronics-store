@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-14",
+  "users": 10,
+  "posts": 10,
+  "api": [
+    {
+      "url": "https://jsonplaceholder.typicode.com/users",
+      "status": 200
+    },
+    {
+      "url": "https://jsonplaceholder.typicode.com/users/1/posts",
+      "status": 200
+    },
+    {
+      "url": "https://jsonplaceholder.typicode.com/users/1",
+      "status": 200
+    },
+    {
+      "url": "https://jsonplaceholder.typicode.com/users",
+      "status": 200
+    }
+  ],
+  "errors": []
+}

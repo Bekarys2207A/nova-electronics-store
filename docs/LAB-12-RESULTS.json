@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-20",
+  "environment": "Chrome macOS, production Vite build",
+  "data": "Deterministic local demo loaders; no external API or mocked production data",
+  "checks": [
+    "Store → laboratory hub → PatternsPage; all Layout slots rendered",
+    "Card renders profile and product; Button variants, actions and disabled state",
+    "Modal traps keyboard focus, Escape closes, focus and scrolling are restored",
+    "Modal closes with X, backdrop and supplied button; content click keeps it open",
+    "Same Modal supports cancel and confirm deletion; example can be restored",
+    "Tabs show one panel, retain settings and support arrows/Home/End",
+    "Toggle opens on click and closes using the keyboard",
+    "DataLoader and HOC show loading then data; HOC forwards original props",
+    "Changing loadData switches both views to products with no stale list",
+    "Controlled failure, retry and automatic recovery after disabling failure",
+    "Rapid source changes cancel obsolete requests and render the latest selection",
+    "Accordion single and multiple modes, closing and reset on mode change",
+    "Code example expands; direct /patterns URL survives refresh",
+    "Page, expanded components, code and modal fit 1440px",
+    "Page, expanded components, code and modal fit 1024px",
+    "Page, expanded components, code and modal fit 768px",
+    "Page, expanded components, code and modal fit 390px",
+    "Page, expanded components, code and modal fit 320px",
+    "Dark theme applies to the page and portal modal",
+    "Mobile menu → hub → lab12; section anchor navigation works",
+    "Earlier store, tasks and standalone laboratory entries still render",
+    "No browser JavaScript, console or resource errors"
+  ],
+  "errors": [],
+  "resourceErrors": []
+}

@@ -1,0 +1,602 @@
+/* Общие детали для витрины, каталога, корзины и кабинета. */
+.storefront {
+  --focus-blue: #2853de;
+  --muted: #626b7d;
+  --surface: #f3f5f9;
+  --text: #191e2d;
+  --blue: var(--focus-blue);
+  color: var(--text);
+}
+.storefront.theme-dark {
+  --text: #f1f4ff;
+  --muted: #abb5cb;
+  --surface: #202533;
+  --blue: #93adff;
+}
+.storefront.theme-dark .logo {
+  filter: invert(1) hue-rotate(180deg) brightness(1.1);
+}
+.storefront .utility-bar {
+  font-size: 11px;
+  height: 32px;
+}
+.storefront .utility-right {
+  gap: 8px !important;
+}
+.storefront .header {
+  height: 74px;
+}
+.storefront .navigation,
+.storefront .cart-label {
+  font-size: 14px;
+}
+.storefront .cart-count {
+  width: auto;
+  min-width: 22px;
+  padding-inline: 6px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  background: #3159e8;
+}
+.storefront .button--primary {
+  background: #3159e8;
+  color: white;
+}
+.storefront .button--primary:enabled:hover,
+.storefront a.button--primary:hover {
+  background: #2044c8;
+}
+.storefront .desktop-navigation a {
+  position: relative;
+}
+.storefront .desktop-navigation a::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+.storefront .desktop-navigation a.active::after {
+  transform: scaleX(1);
+}
+.storefront .footer-main p,
+.storefront .footer-links,
+.storefront .social-links {
+  font-size: 13px;
+}
+.storefront .footer-bottom {
+  font-size: 12px;
+}
+.storefront .catalog-page .catalog-section {
+  padding-top: 34px;
+}
+.catalog-page .section-header {
+  margin-bottom: 22px;
+}
+.catalog-page .section-header h2 {
+  font-size: clamp(26px, 2.8vw, 38px);
+  letter-spacing: -0.035em;
+}
+.catalog-page .category-filter button {
+  font-size: 13px;
+  gap: 8px;
+}
+.catalog-page .category-filter button.active {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+.catalog-page .search-field,
+.catalog-page .category-filter button {
+  border-radius: 11px;
+}
+.catalog-page .catalog-toolbar {
+  margin-block: 21px;
+}
+.catalog-page .search-field input,
+.catalog-page .results-count,
+.catalog-page .sort-control select {
+  font-size: 13px;
+}
+.storefront .product-visual {
+  background: linear-gradient(150deg, #f7f8fc, #edf0f5);
+  border-radius: 15px;
+}
+.product-image-button img[src$="logitech-mx-master-4-1.jpg"],
+.product-gallery .detail-image img[src$="logitech-mx-master-4-1.jpg"] {
+  scale: 1.55;
+}
+.storefront .product-image-button img[src$="sony-wh-ch720n-1.png"] {
+  padding: 5%;
+  filter: drop-shadow(0 10px 6px #070c2226);
+}
+.storefront .product-badge .badge {
+  border-radius: 6px;
+  font-size: 11px;
+  padding: 5px 9px;
+}
+.storefront .badge--yellow {
+  background: #fff1d7;
+  color: #964b08;
+}
+.storefront .badge--green {
+  background: #dff7ec;
+  color: #156944;
+}
+.storefront .badge--red {
+  background: #ffe5eb;
+  color: #b12846;
+}
+.storefront .favorite-button {
+  width: 34px;
+  height: 34px;
+  color: var(--muted);
+  background: var(--bg);
+}
+.storefront .favorite-button:hover,
+.storefront .favorite-button.is-favorite {
+  color: #e13861;
+}
+.storefront .quick-view {
+  color: var(--text);
+  font-size: 11px;
+}
+.storefront .product-card {
+  display: flex;
+  flex-direction: column;
+}
+.storefront .product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.storefront .product-category {
+  font-size: 12px;
+}
+.storefront .product-info h3 {
+  font-size: 17px;
+}
+.storefront .product-info h3 a:hover {
+  color: var(--blue);
+}
+.storefront .product-description {
+  font-size: 13px;
+  line-height: 1.45;
+  min-height: 2.9em;
+  margin-bottom: 10px;
+}
+.storefront .product-info .rating {
+  margin-top: auto;
+}
+.storefront .rating,
+.storefront .rating strong,
+.storefront .rating > span:last-child {
+  font-size: 12px;
+}
+.storefront .rating-stars svg {
+  width: 12px;
+  height: 12px;
+}
+.storefront .product-price strong {
+  font-size: 21px;
+  white-space: nowrap;
+}
+.storefront .product-price del {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.storefront .product-price {
+  flex-wrap: wrap;
+}
+.storefront .product-actions .button,
+.storefront .product-actions .quantity {
+  min-height: 40px;
+  border-radius: 9px;
+}
+.storefront .product-actions .button {
+  font-size: 13px;
+}
+.storefront .product-actions .button:not(:disabled):hover {
+  color: white;
+  background: #3159e8;
+}
+.storefront .product-page {
+  padding: 0;
+  border: none;
+  align-items: start;
+  gap: 5%;
+}
+.storefront .product-page .detail-image {
+  align-self: start;
+  min-height: auto;
+  aspect-ratio: 1.08;
+  padding: 6%;
+}
+.storefront .product-page .detail-image img {
+  max-height: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.storefront .product-page h1.page-heading {
+  font-size: clamp(29px, 3.25vw, 46px);
+  letter-spacing: -0.035em;
+}
+.storefront .product-page .spec-list {
+  font-size: 14px;
+  color: var(--text);
+  margin-block: 18px;
+}
+.storefront .product-page p {
+  font-size: 15px;
+}
+.storefront .product-page .positive {
+  color: #218359;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.storefront.theme-dark .product-page .positive {
+  color: #78dbb4;
+}
+.storefront .product-page .positive::before {
+  content: "";
+  background: currentColor;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+}
+.storefront .product-page .detail-price {
+  margin: 0;
+  font-size: 30px;
+}
+.storefront .product-page-price {
+  margin-bottom: 20px;
+}
+.storefront .detail-actions .button,
+.storefront .detail-actions .quantity {
+  min-height: 48px;
+}
+.storefront .detail-actions .button,
+.storefront .cart-summary .button,
+.storefront .desk-total .button,
+.storefront .page-section .text-link {
+  font-size: 14px;
+}
+.storefront .page-section .demo-note {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.storefront .cart-item h2 {
+  font-size: 16px;
+}
+.storefront .cart-item p {
+  font-size: 13px;
+}
+.storefront .cart-summary > div {
+  font-size: 14px;
+}
+.storefront .cart-summary .cart-total {
+  font-size: 19px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .storefront .favorite-button.is-favorite svg,
+  .storefront .cart-count {
+    animation: nova-pop 0.36s ease-out;
+  }
+  .storefront .product-card {
+    animation: nova-appear 0.32s ease-out;
+  }
+}
+@keyframes nova-pop {
+  50% {
+    transform: scale(1.23);
+  }
+}
+@keyframes nova-appear {
+  from {
+    opacity: 0.5;
+    transform: translateY(6px);
+  }
+}
+@media (max-width: 1100px) {
+  .storefront .product-actions .button,
+  .catalog-page .category-filter button {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .storefront .product-page {
+    gap: 26px;
+  }
+}
+@media (max-width: 800px) {
+  .storefront .navigation,
+  .storefront .cart-label {
+    font-size: 13px;
+  }
+}
+@media (max-width: 767px) {
+  .storefront .header {
+    height: 64px;
+  }
+  .storefront .utility-bar {
+    height: 28px;
+    font-size: 10px;
+  }
+  .storefront .mobile-navigation {
+    top: 63px;
+  }
+  .storefront .catalog-page .catalog-section {
+    padding-top: 24px;
+  }
+  .storefront .footer-main p,
+  .storefront .footer-bottom {
+    font-size: 11px;
+  }
+  .storefront .product-page .detail-image {
+    width: 100%;
+    max-height: 360px;
+    justify-content: center;
+  }
+  .storefront .product-page .detail-image img {
+    max-height: 310px;
+  }
+}
+@media (max-width: 580px) {
+  .catalog-page .catalog-toolbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 13px;
+  }
+  .catalog-page .search-field {
+    grid-column: 1/-1;
+    width: 100%;
+    height: 44px;
+  }
+  .catalog-page .search-field input {
+    font-size: 15px;
+  }
+  .catalog-page .results-count {
+    display: block;
+    font-size: 12px;
+  }
+  .catalog-page .sort-control select {
+    font-size: 12px;
+    max-width: 155px;
+  }
+  .storefront .product-visual {
+    border-radius: 11px;
+  }
+  .storefront .product-image-button {
+    padding-top: 15px;
+  }
+  .storefront .product-badge .badge {
+    font-size: 9px;
+    padding: 4px 6px;
+  }
+  .storefront .favorite-button {
+    width: 29px;
+    height: 29px;
+  }
+  .storefront .product-info h3 {
+    font-size: 14px;
+  }
+  .storefront .product-description {
+    font-size: 11px;
+  }
+  .storefront .product-category {
+    font-size: 10px;
+  }
+  .storefront .product-card .rating-stars svg:not(:first-child) {
+    display: none;
+  }
+  .storefront .rating,
+  .storefront .rating strong,
+  .storefront .rating > span:last-child {
+    font-size: 10px;
+  }
+  .storefront .product-price {
+    align-content: flex-end;
+    min-height: 42px;
+    margin-block: 4px 9px;
+  }
+  .storefront .product-price strong {
+    font-size: 17px;
+  }
+  .storefront .product-price del {
+    font-size: 10px;
+  }
+  .storefront .product-actions {
+    flex-direction: column;
+  }
+  .storefront .product-actions .button,
+  .storefront .product-actions .quantity {
+    width: 100%;
+    justify-content: center;
+    min-height: 36px;
+  }
+  .storefront .product-actions .quantity {
+    justify-content: space-between;
+  }
+  .storefront .product-actions .quantity button {
+    width: 32%;
+  }
+  .storefront .cart-item h2 {
+    font-size: 14px;
+  }
+  .storefront .cart-item p {
+    font-size: 11px;
+  }
+  .storefront .page-section .demo-note {
+    font-size: 11px;
+  }
+  .storefront .detail-actions .button {
+    font-size: 12px;
+  }
+}
+
+.catalog-page .catalog-toolbar {
+  margin-bottom: 12px;
+}
+.catalog-facets,
+.price-range {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.catalog-facets {
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+.catalog-facets select,
+.price-range input {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  min-height: 40px;
+  width: 100%;
+  font-size: inherit;
+}
+.catalog-facets select {
+  min-width: 144px;
+}
+.catalog-facets .text-link {
+  font-size: 13px;
+  margin: 0 0 0 6px;
+}
+.price-range {
+  gap: 8px;
+}
+.price-range input {
+  width: 112px;
+}
+.price-range span {
+  margin: 0 4px 0 10px;
+}
+.price-warning {
+  color: #c74642;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.storefront .product-info .product-price {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.storefront .product-info .rating {
+  margin-top: 0;
+}
+.storefront .product-info .rating + .product-price {
+  padding-top: 8px;
+}
+.product-gallery {
+  min-width: 0;
+}
+.storefront .product-gallery .detail-image {
+  width: 100%;
+  touch-action: pan-y pinch-zoom;
+  background: linear-gradient(145deg, #f8f9fb, #eef0f5);
+}
+.photo-strip {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-block: 14px;
+}
+.photo-strip button {
+  width: clamp(58px, 6vw, 78px);
+  aspect-ratio: 1;
+  background: #f3f5f9;
+  padding: 6px;
+  border-radius: 13px;
+  border: 2px solid transparent;
+}
+.photo-strip button:hover {
+  border-color: #b4c2e2;
+}
+.photo-strip button[aria-pressed="true"] {
+  border-color: var(--blue);
+}
+.photo-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.product-sources {
+  display: block;
+  font-size: 12px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.product-sources a {
+  color: var(--blue);
+  font-weight: 650;
+}
+.product-sources a:hover {
+  text-decoration: underline;
+}
+.model-id {
+  margin: 5px 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.storefront .product-page .spec-list svg {
+  flex-shrink: 0;
+}
+.storefront .product-page {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+@media (max-width: 767px) {
+  .storefront .product-detail.product-page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .catalog-facets {
+    gap: 9px;
+  }
+  .catalog-facets select {
+    min-width: 0;
+  }
+  .catalog-facets .text-link {
+    margin-left: 0;
+  }
+}
+@media (max-width: 550px) {
+  .catalog-facets {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+    font-size: 12px;
+  }
+  .catalog-facets select,
+  .price-range input {
+    padding: 8px;
+    min-width: 0;
+    width: 100%;
+  }
+  .price-range {
+    gap: 5px;
+  }
+  .price-range span {
+    display: none;
+  }
+  .catalog-facets .text-link {
+    grid-column: 1/-1;
+  }
+}
+
+.storefront .product-gallery .detail-image {
+  overflow: hidden;
+  isolation: isolate;
+}
+.product-image-button:has(img[src$="logitech-mx-master-4-1.jpg"]) {
+  overflow: hidden;
+}
